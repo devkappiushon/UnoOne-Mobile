@@ -1,38 +1,57 @@
 <!-- UnoOne Mobile public edition. Modified for source publication. See root NOTICE.md. -->
 <div align="center">
 
-<img src="brand/unoone-mobile.svg" width="82" alt="UnoOne Mobile logo" />
+<img src="brand/header.svg" width="100%" alt="UnoOne Mobile by InBharat AI — Voice, memory and reminders on Android" />
 
-# UnoOne Mobile
+**An Android assistant that runs on your phone.** Ask by voice or text, save a detail for later and turn a conversation into a reminder.
 
-**An Android assistant that remembers what you tell it and runs on your phone.**
+[![UnoOne Mobile Community License 1.0](brand/license.svg)](LICENSE)
 
-[Try the 30-second tour](android-app/UnoOneAgent/docs/media/tour.mp4) · [Build on Linux](android-app/UnoOneAgent/BUILDING.md) · [Report a bug](https://github.com/inbharatai/UnoOne-Mobile/issues/new?template=bug.yml) · [Find a first issue](https://github.com/inbharatai/UnoOne-Mobile/labels/good%20first%20issue)
-
-[Local test report](TESTING.md) · [GitHub Actions](https://github.com/inbharatai/UnoOne-Mobile/actions/workflows/checks.yml) · [Roadmap](ROADMAP.md)
+[Getting started](https://github.com/inbharatai/UnoOne-Mobile/wiki/Getting-started) · [Watch the tour](android-app/UnoOneAgent/docs/media/tour.mp4) · [Build from source](android-app/UnoOneAgent/BUILDING.md) · [Wiki](https://github.com/inbharatai/UnoOne-Mobile/wiki) · [Report a bug](https://github.com/inbharatai/UnoOne-Mobile/issues/new?template=bug.yml) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
-> **Source preview · Android 9+ · ARM64.** You can build and test the app and contribute a change today. The downloadable beta is still in device testing. There is no official APK on this page.
+> **Public source preview** · Android 9+ · 64-bit ARM
+>
+> You can build and test UnoOne today. The official beta APK is still in device testing. To hear when it ships, choose **Watch → Custom → Releases** on this repository.
 
-## Try a conversation
+## A conversation you can come back to
 
-| Say or type | What to look for |
-| --- | --- |
-| “Remember that my bicycle is teal.” | Reopen UnoOne and ask “What color is my bicycle?” |
-| “Remind me in two minutes to water the basil.” | Review the time. A local notification should appear even without WhatsApp. |
-| “What’s on my calendar today?” | Grant read access only if you want to share your agenda with the assistant. |
-| “Write a short story about a lighthouse.” | Read the reply or try playback with a compatible voice. Press Stop to interrupt it. |
-
-| [![Ask a question on Android](android-app/UnoOneAgent/docs/media/chat.png)](android-app/UnoOneAgent/docs/media/chat.png) | [![Save a shopping note](android-app/UnoOneAgent/docs/media/notes.png)](android-app/UnoOneAgent/docs/media/notes.png) | [![Open the conversation library](android-app/UnoOneAgent/docs/media/library.png)](android-app/UnoOneAgent/docs/media/library.png) | [![Inspect model requirements](android-app/UnoOneAgent/docs/media/models.png)](android-app/UnoOneAgent/docs/media/models.png) |
+| [![A question about photosynthesis with a playback control](android-app/UnoOneAgent/docs/media/chat.png)](android-app/UnoOneAgent/docs/media/chat.png) | [![A shopping list saved from a conversation](android-app/UnoOneAgent/docs/media/notes.png)](android-app/UnoOneAgent/docs/media/notes.png) | [![Menu for conversations, notes and reminders](android-app/UnoOneAgent/docs/media/library.png)](android-app/UnoOneAgent/docs/media/library.png) | [![Gemma 4 E2B model size and memory requirements](android-app/UnoOneAgent/docs/media/models.png)](android-app/UnoOneAgent/docs/media/models.png) |
 | :---: | :---: | :---: | :---: |
-| Ask | Remember | Revisit | Check fit |
+| **Ask and listen** | **Save a note** | **Find it later** | **Check your phone** |
 
-*Earlier development build.* Watch [the app tour](android-app/UnoOneAgent/docs/media/tour.mp4), [reminder setup](android-app/UnoOneAgent/docs/media/reminders.mp4) or [opening Calculator](android-app/UnoOneAgent/docs/media/device.mp4). All three are silent. [Transcripts and recording notes](android-app/UnoOneAgent/docs/GUIDES.md) explain which scenes are illustrated or retimed.
+| Try saying or typing | How to check the result |
+| --- | --- |
+| “Remember that my bicycle is teal.” | Start a new conversation. Ask “What color is my bicycle?” |
+| “Remind me in two minutes to water the basil.” | Check **Reminders**, return to the Android home screen and look for the notification. [Try the two-minute test](https://github.com/inbharatai/UnoOne-Mobile/wiki/The-two-minute-reminder-test). |
+| “What’s on my calendar today?” | Grant read access if you want to include your agenda. Compare the answer with a test event. |
+| “Tell me a short story about a lighthouse.” | With a compatible voice, tap **Read last reply**. Speech plays in short parts. Tap **Stop** to interrupt. |
 
-## Start building
+### Watch the walkthroughs
 
-**Five-minute contribution.** With Git and Python 3.10+, check links, branding, packaging boundaries and the Gradle wrapper without an SDK, model, account or connected phone.
+| [![Your first conversation](android-app/UnoOneAgent/docs/media/tour.png)](android-app/UnoOneAgent/docs/media/tour.mp4) | [![Reminders to WhatsApp](android-app/UnoOneAgent/docs/media/reminders.png)](android-app/UnoOneAgent/docs/media/reminders.mp4) | [![Opening Calculator](android-app/UnoOneAgent/docs/media/device.png)](android-app/UnoOneAgent/docs/media/device.mp4) |
+| :---: | :---: | :---: |
+| [Your first conversation · 30 s](android-app/UnoOneAgent/docs/media/tour.mp4) | [Reminders to WhatsApp · 36 s](android-app/UnoOneAgent/docs/media/reminders.mp4) | [Opening Calculator · 10 s](android-app/UnoOneAgent/docs/media/device.mp4) |
+
+The screenshots and silent clips show an earlier development build. The WhatsApp guide uses illustrations. The Calculator recording was retimed and its history hidden. [Read the transcripts](android-app/UnoOneAgent/docs/GUIDES.md) or open the [offline player](android-app/UnoOneAgent/docs/watch.html) in a browser after cloning.
+
+## Will it run on my phone?
+
+You can start without an UnoOne account. The default model, Gemma 4 E2B, runs on the phone after a separate **2.6 GB** download. It requires at least **8 GB RAM**. We recommend **12 GB**. Allow extra space for staging and voice packs. [Check device requirements](android-app/UnoOneAgent/MODELS.md) · [Troubleshoot setup](https://github.com/inbharatai/UnoOne-Mobile/wiki/Troubleshooting)
+
+| Area | What stays local and what needs permission |
+| --- | --- |
+| Conversations and memory | Chat, notes, saved facts and reminders use local storage. The public build supports basic recall with a small English synonym list. |
+| Voice | Verified compatible packs can work offline. Packs that need the omitted eSpeak archive cannot finish installing in this checkout. |
+| Calendar and Gmail | Calendar questions use read access. Mail uses read-only IMAP. Inbox connections, downloads and online lookups use the network. |
+| WhatsApp | Review ordinary drafts and press **Send** yourself. The private Accessibility build can copy due titles and daily summaries to your own chat with separate approvals. QR pairing and incoming commands are unavailable. [How self-updates work](https://github.com/inbharatai/UnoOne-Mobile/wiki/Reminders-and-WhatsApp) |
+
+[Privacy and permissions](android-app/UnoOneAgent/PRIVACY.md) · [Public build differences](NOTICE.md) · [Device checklist](android-app/UnoOneAgent/docs/BETA.md)
+
+## Build and test
+
+**Start with the repository check.** Git and Python 3.10+ are enough. It verifies local links, branding, packaging rules and the Gradle wrapper. No Android SDK or phone is needed.
 
 ```bash
 git clone https://github.com/inbharatai/UnoOne-Mobile.git
@@ -40,36 +59,39 @@ cd UnoOne-Mobile
 python3 tools/check_project.py
 ```
 
-**Android developers.** Using Linux or WSL2 with JDK 21, Android SDK 35 and Build Tools 35.0.0, try the core tests first. The initial run downloads Gradle dependencies.
+**Run the Android core tests.** On Linux or WSL2, [set up JDK 21 and Android SDK 35](android-app/UnoOneAgent/BUILDING.md#start-with-the-core-tests), then run this from the repository root. The first Gradle run downloads dependencies.
 
 ```bash
-cd android-app/UnoOneAgent
-./gradlew --no-parallel --max-workers=2 :core:testDebugUnitTest
+bash tools/check_android.sh
 ```
 
-For an installable development build follow [the full setup](android-app/UnoOneAgent/BUILDING.md). Use a test device. A debug build is signed differently from official builds. Never remove a working installation to resolve a conflict.
+For a debug APK, follow the [native build instructions](android-app/UnoOneAgent/BUILDING.md#build-a-development-apk). Use a separate test phone. Stop at a signing conflict and keep the existing installation and data intact.
 
-## What works where
+### What we’ve verified
 
-- **On the phone** — Chat, notes, saved facts and reminders use local storage. Gemma 4 E2B runs on the phone after a separate download of about 2.6 GB. It needs at least 8 GB RAM, with 12 GB recommended. [Model options](android-app/UnoOneAgent/MODELS.md)
-- **Optional connections** — Gmail uses read-only IMAP. Online lookups and other apps can move data off the device. Use fictional content when testing. [Privacy and permissions](android-app/UnoOneAgent/PRIVACY.md)
-- **WhatsApp** — Review ordinary drafts in WhatsApp and press Send yourself. The Accessibility variant also supports opt-in copies to your own chat. A development phone received one verified reminder. A daily summary was missed when the service disconnected. Both scheduled slots need confirmation. There is no QR pairing or incoming command bot.
-- **Public checkout** — The public JNI adapter calls RustCrypto Argon2id. The earlier vault workspace, optional recall vectors and eSpeak pronunciation archive are excluded. Basic recall and a small English synonym list remain available. Semantic recall and speech packs requiring that archive are limited. [Component details](NOTICE.md)
+| Build | Evidence | Still to check |
+| --- | --- | --- |
+| [Public checkout](TESTING.md) | The ARM64 debug APK built locally. **2,369 JVM tests passed**, 14 skipped and zero failed across 11 modules. | A clean toolchain setup, first download and a fresh device run. The public JNI adapter and optional resources differ from the internal build. |
+| [Earlier development phone](android-app/UnoOneAgent/README.md#beta-status) | Saved memory survived an update. Two reminders fired. One approved WhatsApp copy was read. | An evening summary missed delivery during an Accessibility disconnect. Both daily slots need confirmation after the fix. |
 
-## Build with us
+[Reproduce the local checks](TESTING.md#reproduce-locally) · [GitHub Actions](https://github.com/inbharatai/UnoOne-Mobile/actions/workflows/checks.yml) · [Roadmap](ROADMAP.md)
 
-[Good first issues](https://github.com/inbharatai/UnoOne-Mobile/labels/good%20first%20issue) · [Propose a feature](https://github.com/inbharatai/UnoOne-Mobile/issues/new?template=feature.yml) · [Ask a question](https://github.com/inbharatai/UnoOne-Mobile/discussions) · [Report a vulnerability privately](SECURITY.md)
+## Make your first contribution
 
-| If you enjoy… | A useful first contribution |
-| --- | --- |
-| Android reliability | [Test a reminder that crosses midnight](https://github.com/inbharatai/UnoOne-Mobile/issues/3) in the Asia/Kolkata time zone. |
-| Indian languages | [Translate the first tour into Hindi](https://github.com/inbharatai/UnoOne-Mobile/issues/1) or propose another language. |
-| Running models locally | [Explain what to do when a download runs out of space](https://github.com/inbharatai/UnoOne-Mobile/issues/2). |
+| If you like… | Pick a task | Start in |
+| --- | --- | --- |
+| Android reliability | [Test a reminder across midnight in India](https://github.com/inbharatai/UnoOne-Mobile/issues/3) | [Reminder scheduling](android-app/UnoOneAgent/app/src/main/java/com/unoone/agent/life) |
+| Indian languages | [Translate the tour into Hindi](https://github.com/inbharatai/UnoOne-Mobile/issues/1) | [Video transcripts](android-app/UnoOneAgent/docs/GUIDES.md) |
+| On-device models | [Help someone recover from low storage](https://github.com/inbharatai/UnoOne-Mobile/issues/2) | [Model manager](android-app/UnoOneAgent/modelmanager) |
 
-Read [Contributing](CONTRIBUTING.md) and [the roadmap](ROADMAP.md). You can follow development through **Watch → Custom → Releases**.
+[First issues](https://github.com/inbharatai/UnoOne-Mobile/labels/good%20first%20issue) · [Request a feature](https://github.com/inbharatai/UnoOne-Mobile/issues/new?template=feature.yml) · [Ask in Discussions](https://github.com/inbharatai/UnoOne-Mobile/discussions) · [Report a security issue privately](SECURITY.md)
 
-## Forks and attribution
+## License and forks
 
-You can study the code, build locally, report issues, create a clearly marked development fork and send pull requests. The [community license](LICENSE) reserves redistribution and rebranding of the material it covers. The existing Apache 2.0 and other upstream rights remain in effect. [See exactly which terms apply](NOTICE.md).
+The **[UnoOne Mobile Community License 1.0](LICENSE)** covers original project additions, artwork, root guides and the public JNI adapter. You can study, build, test, modify for personal or internal use, report bugs and send pull requests.
 
-Built by [InBharat AI](https://github.com/inbharatai) · [Help](SUPPORT.md) · [Community standards](CODE_OF_CONDUCT.md) · [Brand assets](brand/README.md) · [Beta device checklist](android-app/UnoOneAgent/docs/BETA.md)
+- **Sharing a development fork?** Mark it unofficial, link to this repository, identify your changes and keep the applicable notices. [Copy a sample fork notice](NOTICE.md).
+- **Distributing a product?** Get written permission before redistributing builds, offering a hosted service or shipping a renamed product containing community-licensed material.
+- **Working on existing Android code?** Its [Apache 2.0 license](android-app/UnoOneAgent/LICENSE) still applies. Dependencies and other upstream components keep their own terms. [Check the scope of each license](NOTICE.md).
+
+[InBharat AI](https://github.com/inbharatai) · [Brand assets](brand/README.md) · [Get help](SUPPORT.md) · [Community standards](CODE_OF_CONDUCT.md) · [License FAQ](https://github.com/inbharatai/UnoOne-Mobile/wiki/License-and-contributions)

@@ -8,6 +8,12 @@ The **O with the purple eye** is the app symbol. The pupil sits slightly to the 
 
 ![UnoOne wordmark](unoone-wordmark.png)
 
+## Repository header
+
+![UnoOne Mobile, voice, memory and reminders on Android](header.svg)
+
+[![UnoOne Mobile Community License 1.0](license.svg)](../LICENSE)
+
 ## Link preview
 
 ![UnoOne Mobile preview card](social.svg)

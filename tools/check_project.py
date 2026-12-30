@@ -60,10 +60,15 @@ def main():
                  '.github/ISSUE_TEMPLATE/bug.yml', '.github/ISSUE_TEMPLATE/feature.yml',
                  'packages/android-vault-jni/src/lib.rs', 'Cargo.lock']:
         check((ROOT / name).is_file(), f'Missing {name}')
-    for graphic in [ROOT / 'brand/unoone-mobile.svg', ROOT / 'brand/social.svg',
-                    APP / 'app/src/main/res/drawable/ic_launcher_foreground.xml',
-                    APP / 'app/src/main/res/drawable/ic_launcher_background.xml']:
-        ElementTree.parse(graphic)
+    for name in ('unoone-mobile.svg', 'social.svg', 'header.svg', 'license.svg'):
+        ElementTree.parse(ROOT / 'brand' / name)
+    for icon in ('ic_launcher_foreground.xml', 'ic_launcher_background.xml'):
+        ElementTree.parse(APP / 'app/src/main/res/drawable' / icon)
+    license_name = (ROOT / 'LICENSE').read_text(encoding='utf-8').splitlines()[0]
+    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+    check(f'[{license_name}](LICENSE)' in readme, 'README must link the named license')
+    check(f'[![{license_name}](brand/license.svg)](LICENSE)' in readme,
+          'README license badge must point to the license')
     for path in [*ROOT.glob('*.md'), *ROOT.glob('brand/*.md'), *APP.glob('*.md'), *APP.glob('docs/*.md'),
                  APP / 'docs/watch.html', ROOT / '.github/pull_request_template.md']:
         inspect_document(path)
