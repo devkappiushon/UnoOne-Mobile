@@ -1,15 +1,15 @@
+// UnoOne Mobile public edition. Updated fixture path resolution. See root NOTICE.md.
 package com.unoone.agent.core.personal
 
+import com.unoone.agent.core.CoreFixtures
 import java.io.File
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
 import org.junit.Test
 
 class PersonalContractConformanceTest {
-    // One checked-in fixture set, not a copied Android resource that can drift.
     private val fixtures: File = System.getProperty("personal.contract.fixtures")?.let(::File)
-        ?: generateSequence(File(System.getProperty("user.dir"))) { it.parentFile }
-            .map { File(it, "packages/personal-agent-contracts/fixtures") }.first { it.isDirectory }
+        ?: CoreFixtures.file("personal")
     private fun raw(name: String) = File(fixtures, "$name.json").readText()
     private inline fun <reified T : PersonalRecord> fixture(name: String) = PersonalCodec.decode(raw(name)).record as T
     private fun event() = fixture<TaskEvent>("task_event")

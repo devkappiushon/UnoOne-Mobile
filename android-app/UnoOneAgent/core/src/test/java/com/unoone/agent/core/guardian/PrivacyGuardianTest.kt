@@ -1,12 +1,14 @@
+// UnoOne Mobile public edition. Updated fixture path resolution. See root NOTICE.md.
 package com.unoone.agent.core.guardian
 
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
 import org.junit.Test
+import com.unoone.agent.core.CoreFixtures
 import java.io.File
 
 /** JVM mirror tests. The parity test replays the shared authored corpus and must reproduce the Rust
- * decisions recorded in `packages/privacy-guardian/corpus/v1/decisions.json` exactly. */
+ * decisions recorded in `fixtures/guardian/decisions.json` exactly. */
 class PrivacyGuardianTest {
     private fun ctx() = Context(
         knownContacts = listOf("asha.menon@hdfcbank.com", "ravi@acme-consulting.co.in", "mum@gmail.com"),
@@ -118,15 +120,9 @@ class PrivacyGuardianTest {
         assertTrue(PrivacyGuardian.enforce(PrivacyGuardian.check(send(listOf("mum@gmail.com"), long, long), ctx()), null, 1).ledgerNote().toByteArray().size <= GUARDIAN_MAX_NOTE_BYTES)
     }
 
-    private fun corpusDir(): File {
-        var dir: File? = File(System.getProperty("user.dir")).absoluteFile
-        while (dir != null) { val c = File(dir, "packages/privacy-guardian/corpus/v1"); if (c.isDirectory) return c; dir = dir.parentFile }
-        error("corpus dir not found from ${System.getProperty("user.dir")}")
-    }
-
     /** Blinded replay of the shared authored corpus: identical severity, signals, route and fingerprint to Rust. */
     @Test fun corpusParityWithRustDecisions() {
-        val dir = corpusDir()
+        val dir = CoreFixtures.file("guardian")
         val corpus = Json.parseToJsonElement(File(dir, "corpus.json").readText()).jsonObject
         val golden = Json.parseToJsonElement(File(dir, "decisions.json").readText()).jsonObject["decisions"]!!.jsonArray
         assertEquals(true, corpus["authored"]!!.jsonPrimitive.boolean)

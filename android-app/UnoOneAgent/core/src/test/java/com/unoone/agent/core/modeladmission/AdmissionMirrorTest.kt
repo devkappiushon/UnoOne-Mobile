@@ -1,15 +1,14 @@
+// UnoOne Mobile public edition. Updated fixture path resolution. See root NOTICE.md.
 package com.unoone.agent.core.modeladmission
 
-import java.io.File
+import com.unoone.agent.core.CoreFixtures
 import kotlinx.serialization.json.*
 import org.junit.Test
 import org.junit.Assert.*
 
 class AdmissionMirrorTest {
     private fun fixture(): JsonObject {
-        val file = System.getProperty("model.admission.fixture")?.let(::File)
-            ?: generateSequence(File(System.getProperty("user.dir")).absoluteFile) { it.parentFile }
-                .map { File(it, "packages/model-admission/tests/fixtures/admission-v1.json") }.first { it.isFile }
+        val file = CoreFixtures.admission()
         return Json.parseToJsonElement(file.readText()).jsonObject
     }
     private fun replace(node: JsonElement, path: List<String>, value: JsonElement): JsonElement {

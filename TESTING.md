@@ -47,7 +47,15 @@ cd android-app/UnoOneAgent
   :voice:testDebugUnitTest :phonecontrol:testDebugUnitTest :localbrain:testDebugUnitTest
 ```
 
-Read each module’s `build/reports/tests/testDebugUnitTest/index.html` for results. A smaller check using Python 3.10+, the Android SDK and JDK is available via `bash tools/check_android.sh` from the repository root. The [hosted workflow](https://github.com/inbharatai/UnoOne-Mobile/actions/workflows/checks.yml) covers the repository and core suite only. Its initial jobs stopped before a runner started. These results come from local execution.
+Read each module’s `build/reports/tests/testDebugUnitTest/index.html` for results. A smaller check using Python 3.10+, the Android SDK and JDK is available via `bash tools/check_android.sh` from the repository root. The [hosted workflow](https://github.com/inbharatai/UnoOne-Mobile/actions/workflows/checks.yml) covers the repository and core suite only. The table above records local execution. Use the workflow link for the current hosted result.
+
+## Running the core tests from a standalone checkout
+
+The first hosted test run exposed a gap in the original local verification. Four test classes searched parent directories for data. A local checkout could silently reuse files from a larger workspace, while a standalone runner failed 17 tests.
+
+[Core test resources](android-app/UnoOneAgent/core/src/test/resources/fixtures) now include the synthetic model admission cases, 60 authored privacy examples with their expected decisions and metrics, and 14 personal contract records with 35 negative cases. The tests load them from the test classpath. The examples are fictional. Never follow sample links or use any sample contact details. The results measure regression coverage on those examples only.
+
+To run from a fresh clone without Gradle reusing test outputs, follow the SDK setup in the build guide and run `bash tools/check_android.sh --no-build-cache --rerun-tasks`. Expect 549 tests with no skips. No parent workspace, model, account or phone is required.
 
 ## What still needs a device
 

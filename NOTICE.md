@@ -3,6 +3,7 @@
 | Material | Terms |
 | --- | --- |
 | Existing Android source in [UnoOneAgent](android-app/UnoOneAgent) | The existing [Apache License 2.0](android-app/UnoOneAgent/LICENSE) and accompanying notices remain intact. |
+| Synthetic JSON in [core test resources](android-app/UnoOneAgent/core/src/test/resources/fixtures) | From the Apache-2.0 Android workspace. The [Apache 2.0 terms](android-app/UnoOneAgent/LICENSE) remain in effect. These files run in JVM tests only. |
 | New public build integration, public JNI adapter, original additions to Android files marked with a change notice, repository artwork, original root guides and community files | [UnoOne Mobile Community License 1.0](LICENSE), to the extent the contributors control those rights. |
 | Third-party or previously licensed material | [Component notices](android-app/UnoOneAgent/THIRD_PARTY_NOTICES.md) and each applicable upstream license continue to govern. The Gradle wrapper is distributed under Apache 2.0. The separately fetched Rust, Android and native dependencies retain their respective terms. |
 | UnoOne, the eye symbol and InBharat identity | Use for attribution and accurate references to this project. Do not imply sponsorship or call an unofficial build official. |

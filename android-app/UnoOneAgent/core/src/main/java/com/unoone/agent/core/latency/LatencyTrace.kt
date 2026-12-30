@@ -1,3 +1,4 @@
+// UnoOne Mobile public edition. Keep latency token copies internal. See root NOTICE.md.
 package com.unoone.agent.core.latency
 
 import java.util.UUID
@@ -13,6 +14,7 @@ enum class LatencyReason { NONE, SILENCE, MAX_DURATION, MANUAL, NO_SPEECH, SUPER
 enum class LatencyOutcome { VERIFIED, ACTION_VERIFIED, COMPLETED_NON_ACTION, UNVERIFIED, NEEDS_USER, REJECTED, FAILED, CANCELLED, TIMED_OUT, INTERRUPTED }
 enum class LatencyStage { MODEL_WAIT, MIC_REQUEST, MIC_START_REQUEST, MIC_RECORDING_CONFIRMED, ENDPOINT_DECISION, RECORDER_STOP, CUE_REQUEST, STT_SUBMIT, STT_LOCK_REQUEST, STT_LOCK_ACQUIRED, PCM_CONVERSION_BEGIN, PCM_CONVERSION_END, DECODE_BEGIN, DECODE_END, FINAL_TRANSCRIPT_READY, ADMISSION, TASK_ENQUEUED, WORKER_START, RULE_PARSE_BEGIN, RULE_PARSE_END, ROUTE_SELECTED, NATIVE_BIND, PRE_OBSERVE, CAPTURE, MODEL_BEGIN, MODEL_END, APPROVAL_SHOWN, APPROVAL_READY, APPROVAL_RESPONSE, APPROVAL_RESOLVED, DISPATCH_BEGIN, DISPATCH_RETURN, POSTCONDITION_RESULT, RESULT_READY, UI_STATE_PUBLISHED, TTS_REQUEST, TTS_QUEUE_REQUEST, TTS_QUEUE_ACQUIRED, SYNTHESIS_BEGIN, SYNTHESIS_END, AUDIO_ENQUEUE, PLAYBACK_COMPLETE, NEXT_CAPTURE_AVAILABLE }
 /** Opaque, random diagnostic identity; never an authorization or task ID. */
+@ConsistentCopyVisibility
 data class LatencyToken internal constructor(val id: String)
 data class LatencyEvent(val stage: LatencyStage, val offsetUs: Long, val source: LatencySource, val reason: LatencyReason, val profile: LatencyProfile, val cold: LatencyCold)
 data class LatencySnapshot(val token: LatencyToken, val origin: LatencyOrigin, val path: LatencyPath, val events: List<LatencyEvent>, val outcome: LatencyOutcome?, val terminalUs: Long?, val drops: Int, val invalid: Int)

@@ -1,6 +1,7 @@
+// UnoOne Mobile public edition. Updated fixture path resolution. See root NOTICE.md.
 package com.unoone.agent.core.modeladmission
 
-import java.io.File
+import com.unoone.agent.core.CoreFixtures
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
 import org.junit.Test
@@ -8,9 +9,7 @@ import org.junit.Test
 /** The Rust golden vector is the source of truth; these constants must never drift from it. */
 class AdmissionOverheadsTest {
     private fun fixtureMemory(): JsonObject {
-        val file = System.getProperty("model.admission.fixture")?.let(::File)
-            ?: generateSequence(File(System.getProperty("user.dir")).absoluteFile) { it.parentFile }
-                .map { File(it, "packages/model-admission/tests/fixtures/admission-v1.json") }.first { it.isFile }
+        val file = CoreFixtures.admission()
         return Json.parseToJsonElement(file.readText()).jsonObject.getValue("candidate").jsonObject.getValue("memory").jsonObject
     }
     private fun JsonObject.n(k: String) = getValue(k).jsonPrimitive.long
